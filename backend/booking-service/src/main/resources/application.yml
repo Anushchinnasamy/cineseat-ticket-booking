@@ -5,6 +5,9 @@ spring:
     url: "${BOOKING_DB_URL:jdbc:postgresql://localhost:55432/cineseat_booking}"
     username: "${DB_USERNAME:postgres}"
     password: "${DB_PASSWORD:postgres}"
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 1
   jpa:
     hibernate:
       ddl-auto: update
