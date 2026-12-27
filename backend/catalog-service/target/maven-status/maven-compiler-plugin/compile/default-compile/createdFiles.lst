@@ -1,0 +1,11 @@
+com\cineseat\catalog\model\EventItem.class
+com\cineseat\catalog\controller\CatalogController.class
+com\cineseat\catalog\CatalogApplication.class
+com\cineseat\catalog\repository\MovieRepository.class
+com\cineseat\catalog\repository\OfferRepository.class
+com\cineseat\catalog\config\SeedCatalog.class
+com\cineseat\catalog\model\Offer.class
+com\cineseat\catalog\model\Movie.class
+com\cineseat\catalog\repository\ReviewRepository.class
+com\cineseat\catalog\repository\EventRepository.class
+com\cineseat\catalog\model\Review.class

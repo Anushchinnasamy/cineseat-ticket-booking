@@ -1,0 +1,470 @@
+.mb-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(255, 69, 58, 0.12), transparent 70%),
+    #06060a;
+  color: #f6f6fa;
+  font-family: 'Inter', 'Manrope', system-ui, sans-serif;
+}
+
+.mb-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 13px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(6, 6, 10, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mb-backBtn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mb-count {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  color: #a8a8bc;
+  font-weight: 700;
+}
+
+.mb-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 26px 36px 60px;
+}
+
+.mb-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 24px;
+}
+
+.mb-tabs button {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #9e9eb4;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mb-tabs button.on {
+  background: #fff;
+  color: #09090d;
+}
+
+.mb-empty {
+  padding: 56px 24px;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  color: #9e9eb4;
+}
+
+.mb-empty h3 {
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.mb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mb-ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  border-radius: 20px;
+  background: rgba(16, 16, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+.mb-ticket.is-cancelled {
+  opacity: 0.65;
+}
+
+.mb-ticketLeft {
+  padding: 18px 20px;
+  border-right: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.mb-topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.mb-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.mb-status.confirmed {
+  background: rgba(52, 211, 153, 0.16);
+  color: #34d399;
+}
+
+.mb-status.cancelled {
+  background: rgba(255, 69, 58, 0.16);
+  color: #ff9c94;
+}
+
+.mb-code {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #a8a8bc;
+}
+
+.mb-ticketLeft h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.mb-venue,
+.mb-when {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: #a8a8bc;
+}
+
+.mb-metaRow {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #c8c8d8;
+}
+
+.mb-metaRow b {
+  color: #fde68a;
+}
+
+.mb-food {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #fde68a;
+}
+
+.mb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.mb-actions button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.mb-actions button.mb-btnPrimary,
+.mb-modalBtns button.mb-btnPrimary {
+  background: linear-gradient(135deg, #ff453a, #ff2e55);
+  border-color: transparent;
+}
+
+.mb-actions button.danger {
+  color: #ff9c94;
+  border-color: rgba(255, 69, 58, 0.36);
+}
+
+.mb-ticketRight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+}
+
+.mb-ticketRight small {
+  font-size: 10px;
+  color: #9e9eb4;
+  font-weight: 600;
+}
+
+.mb-qr {
+  display: block;
+  border-radius: 8px;
+}
+
+.mb-modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.mb-modal {
+  width: min(380px, 100%);
+  padding: 24px;
+  border-radius: 24px;
+  background: #111119;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+
+.mb-modalHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fde68a;
+  margin-bottom: 10px;
+}
+
+.mb-modalHead button {
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.mb-modal h2 {
+  margin: 0 0 6px;
+}
+
+.mb-modalSub {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #a8a8bc;
+  line-height: 1.45;
+}
+
+.mb-modalQr {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.mb-modalMeta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 16px;
+}
+
+.mb-modalMeta span {
+  display: block;
+  font-size: 11px;
+  color: #9e9eb4;
+}
+
+.mb-modalMeta b {
+  font-size: 15px;
+}
+
+.mb-modalBtns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mb-modalBtns button {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mb-cancelModal {
+  width: min(440px, 100%);
+  text-align: left;
+}
+
+.mb-warnTag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #ff9c94;
+}
+
+.mb-policyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mb-policyGrid > div {
+  padding: 9px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.mb-policyGrid > div b {
+  display: block;
+  font-size: 11px;
+  color: #a8a8bc;
+}
+
+.mb-policyGrid > div span {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.mb-policyGrid > div.cur {
+  border-color: #34d399;
+  background: rgba(52, 211, 153, 0.14);
+}
+
+.mb-policyGrid > div.cur.blocked {
+  border-color: #ff453a;
+  background: rgba(255, 69, 58, 0.16);
+}
+
+.mb-refundBreakdown {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #c8c8d8;
+}
+
+.mb-refundBreakdown > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mb-refundBreakdown .total {
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.mb-refundBreakdown .total b {
+  font-size: 18px;
+  color: #34d399;
+}
+
+.mb-cancelError {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffb3ae;
+  background: rgba(255, 69, 58, 0.16);
+  border: 1px solid rgba(255, 69, 58, 0.36);
+}
+
+.mb-btnDanger {
+  background: linear-gradient(135deg, #ff453a, #dc2626) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+.mb-btnDanger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mb-cancelSuccess {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.mb-refundIcon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #041f16;
+  font-size: 28px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 28px rgba(52, 211, 153, 0.45);
+}
+
+.mb-refundTag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: #34d399;
+}
+
+.mb-btnPrimary.full {
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #ff453a, #ff2e55);
+  color: #fff;
+  font-weight: 700;
+}
+
+.mb-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 70;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(20, 20, 30, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 880px) {
+  .mb-grid { grid-template-columns: 1fr; }
+  .mb-nav, .mb-main { padding-left: 16px; padding-right: 16px; }
+}

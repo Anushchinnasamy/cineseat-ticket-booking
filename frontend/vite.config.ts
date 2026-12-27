@@ -1,0 +1,1 @@
+import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';export default defineConfig({plugins:[react()],server:{port:5175,proxy:{'/api/admin':'http://localhost:8095','/api/partner':'http://localhost:8094','/api/booking':'http://localhost:8093','/api/catalog':'http://localhost:8092','/api':'http://localhost:8091'}}})

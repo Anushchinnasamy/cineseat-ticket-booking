@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: cineseat-admin-service
+  datasource:
+    url: "${ADMIN_DB_URL:jdbc:postgresql://localhost:55432/cineseat_admin}"
+    username: "${DB_USERNAME:postgres}"
+    password: "${DB_PASSWORD:postgres}"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+server:
+  port: 8095
+cineseat:
+  services:
+    auth-url: "${AUTH_SERVICE_URL:http://localhost:8091}"
+    catalog-url: "${CATALOG_SERVICE_URL:http://localhost:8092}"
+    booking-url: "${BOOKING_SERVICE_URL:http://localhost:8093}"

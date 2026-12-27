@@ -1,0 +1,20 @@
+spring:
+  application: {name: cineseat-auth-service}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/cineseat_auth}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+  jpa: {hibernate: {ddl-auto: update}, open-in-view: false}
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties: {mail: {smtp: {auth: true, starttls: {enable: true}}}}
+server: {port: 8091}
+cineseat:
+  jwt:
+    secret: "${JWT_SECRET:change-this-secret-in-production-at-least-32-chars}"
+    access-minutes: 15
+    refresh-days: 30
+  otp: {expiry-minutes: 5, max-attempts: 5}

@@ -1,0 +1,460 @@
+.co-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(255, 69, 58, 0.12), transparent 70%),
+    #06060a;
+  color: #f6f6fa;
+  font-family: 'Inter', 'Manrope', system-ui, sans-serif;
+}
+
+.co-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(6, 6, 10, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.co-backBtn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.co-navTitle {
+  text-align: center;
+}
+
+.co-navTitle b {
+  display: block;
+  font-size: 15px;
+}
+
+.co-navTitle span {
+  font-size: 12px;
+  color: #9e9eb4;
+}
+
+.co-timer {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(245, 184, 65, 0.14);
+  border: 1px solid rgba(245, 184, 65, 0.45);
+  color: #fde68a;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.co-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 32px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.co-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.co-panel {
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(16, 16, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+}
+
+.co-panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.co-panelHead h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.co-panelHead span {
+  font-size: 12px;
+  color: #9696ab;
+}
+
+.co-foodGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.co-foodCard {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.2s;
+}
+
+.co-foodCard.active {
+  border-color: rgba(255, 69, 58, 0.55);
+  background: rgba(255, 69, 58, 0.08);
+}
+
+.co-cat {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #ff9c94;
+}
+
+.co-foodCard h3 {
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+.co-foodCard p {
+  margin: 0;
+  font-size: 12px;
+  color: #9e9eb4;
+  line-height: 1.4;
+}
+
+.co-foodFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.co-foodFoot b {
+  font-size: 14.5px;
+  color: #fde68a;
+}
+
+.co-foodFoot > button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.co-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff453a, #ff2e55);
+}
+
+.co-stepper button {
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 0 4px;
+}
+
+.co-stepper span {
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.co-couponRow {
+  display: flex;
+  gap: 10px;
+}
+
+.co-couponRow input {
+  flex: 1;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font: inherit;
+  outline: 0;
+}
+
+.co-couponRow button {
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 0;
+  background: #fff;
+  color: #09090d;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.co-quickCoupons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.co-quickCoupons button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 69, 58, 0.5);
+  background: rgba(255, 69, 58, 0.08);
+  color: #ffb3ae;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.co-quickCoupons button.on {
+  background: #ff453a;
+  color: #fff;
+  border-style: solid;
+}
+
+.co-payMethods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.co-payMethods button {
+  padding: 13px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d6d6e4;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.co-payMethods button.on {
+  border-color: #ff453a;
+  background: rgba(255, 69, 58, 0.14);
+  color: #fff;
+}
+
+/* Sticky summary card */
+.co-summary {
+  position: sticky;
+  top: 84px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(16, 16, 24, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.co-summaryHead {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.co-summaryHead img {
+  width: 60px;
+  height: 86px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.co-summaryHead h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.co-summaryHead p {
+  margin: 4px 0;
+  font-size: 12.5px;
+  color: #a6a6bc;
+}
+
+.co-summaryHead span {
+  font-size: 11.5px;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.co-lines {
+  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #c8c8d8;
+}
+
+.co-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.co-lines .disc {
+  color: #34d399;
+}
+
+.co-lines .grand {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.co-lines .grand b {
+  font-size: 20px;
+  color: #fde68a;
+}
+
+.co-error {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffb3ae;
+  background: rgba(255, 69, 58, 0.16);
+  border: 1px solid rgba(255, 69, 58, 0.36);
+}
+
+.co-payBtn {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #ff453a, #ff2e55);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(255, 69, 58, 0.42);
+}
+
+.co-payBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.co-secure {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: #7e7e94;
+}
+
+/* Confirmation card */
+.co-successCard {
+  max-width: 520px;
+  margin: 10vh auto 0;
+  padding: 36px 32px;
+  border-radius: 24px;
+  background: rgba(16, 16, 24, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+}
+
+.co-check {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #041f16;
+  font-size: 30px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.45);
+}
+
+.co-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #34d399;
+}
+
+.co-successCard h1 {
+  margin: 10px 0 6px;
+  font-size: 28px;
+}
+
+.co-sub {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: #a6a6bc;
+}
+
+.co-ticketMeta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  margin-bottom: 18px;
+}
+
+.co-ticketMeta span {
+  display: block;
+  font-size: 11px;
+  color: #9e9eb4;
+}
+
+.co-ticketMeta b {
+  font-size: 15px;
+  color: #fff;
+}
+
+.co-foodLine {
+  font-size: 13px;
+  color: #fde68a;
+  margin: 0 0 18px;
+}
+
+.co-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(20, 20, 30, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .co-layout { grid-template-columns: 1fr; padding: 16px; }
+  .co-foodGrid, .co-payMethods { grid-template-columns: 1fr; }
+}

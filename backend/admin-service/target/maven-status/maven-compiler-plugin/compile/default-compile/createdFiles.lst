@@ -1,0 +1,6 @@
+com\cineseat\admin\controller\AdminController.class
+com\cineseat\admin\repository\AuditLogRepository.class
+com\cineseat\admin\model\AuditLog.class
+com\cineseat\admin\model\AdminOffer.class
+com\cineseat\admin\AdminApplication.class
+com\cineseat\admin\repository\AdminOfferRepository.class

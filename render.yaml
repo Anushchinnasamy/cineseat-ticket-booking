@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: cineseat-auth-service
+    runtime: docker
+    rootDir: backend/auth-service
+    plan: free
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+
+  - type: web
+    name: cineseat-catalog-service
+    runtime: docker
+    rootDir: backend/catalog-service
+    plan: free
+    envVars:
+      - key: CATALOG_DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: cineseat-booking-service
+    runtime: docker
+    rootDir: backend/booking-service
+    plan: free
+    envVars:
+      - key: BOOKING_DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: cineseat-admin-service
+    runtime: docker
+    rootDir: backend/admin-service
+    plan: free
+    envVars:
+      - key: ADMIN_DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: AUTH_SERVICE_URL
+        sync: false
+      - key: CATALOG_SERVICE_URL
+        sync: false
+      - key: BOOKING_SERVICE_URL
+        sync: false

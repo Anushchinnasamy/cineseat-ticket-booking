@@ -1,0 +1,6 @@
+com\cineseat\partner\repository\PartnerTheatreRepository.class
+com\cineseat\partner\PartnerApplication.class
+com\cineseat\partner\model\PartnerTheatre.class
+com\cineseat\partner\repository\PartnerShowRepository.class
+com\cineseat\partner\controller\PartnerController.class
+com\cineseat\partner\model\PartnerShow.class

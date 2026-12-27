@@ -1,0 +1,11 @@
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\CatalogApplication.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\config\SeedCatalog.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\controller\CatalogController.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\model\EventItem.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\model\Movie.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\model\Offer.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\model\Review.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\repository\EventRepository.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\repository\MovieRepository.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\repository\OfferRepository.java
+C:\Users\2000137252\cineseat-ticket-booking\backend\catalog-service\src\main\java\com\cineseat\catalog\repository\ReviewRepository.java

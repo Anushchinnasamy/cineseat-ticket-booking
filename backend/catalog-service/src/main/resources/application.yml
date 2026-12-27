@@ -1,0 +1,8 @@
+spring:
+  application: {name: cineseat-catalog-service}
+  datasource:
+    url: ${CATALOG_DB_URL:jdbc:postgresql://localhost:55432/cineseat_catalog}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa: {hibernate: {ddl-auto: update}, open-in-view: false}
+server: {port: 8092}
