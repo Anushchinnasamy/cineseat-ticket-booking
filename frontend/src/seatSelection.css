@@ -436,12 +436,12 @@
   transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.16s, border-color 0.16s, box-shadow 0.16s;
 }
 
-/* Subtle premium look for Platinum Recliner rows */
-.ss-category:first-child .ss-seat {
+/* Subtle premium look for Platinum Recliner rows (available = clean white/silver) */
+.ss-category:first-child .ss-seat:not(.booked):not(.locked):not(.selected):not(.sweet) {
   height: 25px;
   border-radius: 8px 8px 4px 4px;
-  border-color: rgba(245, 184, 65, 0.34);
-  border-bottom-color: rgba(245, 184, 65, 0.25);
+  border-color: rgba(255, 255, 255, 0.38);
+  border-bottom-color: rgba(255, 255, 255, 0.24);
 }
 
 .ss-seat.aisleAfter {
@@ -481,10 +481,11 @@
 }
 
 .ss-seat.locked {
-  background: rgba(245, 184, 65, 0.18);
-  border-color: rgba(245, 184, 65, 0.42);
-  border-bottom-color: rgba(245, 184, 65, 0.3);
-  color: #d8ba68;
+  background: rgba(245, 184, 65, 0.30);
+  border-color: rgba(245, 184, 65, 0.72);
+  border-bottom-color: rgba(245, 184, 65, 0.55);
+  color: #fde68a;
+  opacity: 0.75;
   cursor: not-allowed;
 }
 
