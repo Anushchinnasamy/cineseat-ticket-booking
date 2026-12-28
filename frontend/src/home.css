@@ -921,11 +921,72 @@ html {
 }
 
 @media (max-width: 860px) {
-  .xh-nav, .xh-main, .xh-heroInner, .xh-footer { padding-left: 20px; padding-right: 20px; }
-  .xh-links { display: none; }
+  html, body, #root, .xh-shell {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .xh-nav {
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .xh-actions {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .xh-help {
+    display: none;
+  }
+
+  .xh-cityPill {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .xh-cta {
+    padding: 6px 12px;
+    font-size: 11.5px;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xh-links {
+    display: flex;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    padding: 4px;
+  }
+
+  .xh-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .xh-links a {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+
+  .xh-searchWrap input,
+  .xh-cityPill select {
+    font-size: 16px;
+  }
+
+  .xh-main, .xh-heroInner, .xh-footer { padding-left: 16px; padding-right: 16px; }
   .xh-heroInner { grid-template-columns: 1fr; }
   .xh-heroPoster { display: none; }
   .xh-greet { flex-direction: column; align-items: stretch; }
-  .xh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .xh-rankStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .xh-rankStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .xh-footer { flex-direction: column; gap: 6px; text-align: center; }
 }
