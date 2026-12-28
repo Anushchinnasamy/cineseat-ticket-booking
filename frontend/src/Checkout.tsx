@@ -155,36 +155,85 @@ export default function Checkout({
   const mins = Math.floor(timer / 60)
   const secs = String(timer % 60).padStart(2, '0')
 
+  const completeBooking = async (methodUsed: string) => {
+    const r = await fetch('/api/booking/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        idempotencyKey,
+        showId,
+        movieTitle,
+        theatreName,
+        showTime,
+        format,
+        dateLabel,
+        holder,
+        seats,
+        foodSummary,
+        seatTotal,
+        foodTotal,
+        couponCode: appliedCoupon,
+        paymentMethod: methodUsed,
+      }),
+    })
+    const d = await r.json().catch(() => ({}))
+    if (!r.ok) {
+      setError(d.message || 'Payment failed. Please try again.')
+      return
+    }
+    setConfirmation(d)
+  }
+
   const payNow = async () => {
     setBusy(true)
     setError('')
     try {
-      const r = await fetch('/api/booking/checkout', {
+      const orderRes = await fetch('/api/booking/payment/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          idempotencyKey,
-          showId,
-          movieTitle,
-          theatreName,
-          showTime,
-          format,
-          dateLabel,
-          holder,
-          seats,
-          foodSummary,
-          seatTotal,
-          foodTotal,
-          couponCode: appliedCoupon,
-          paymentMethod,
-        }),
+        body: JSON.stringify({ amount: grandTotal }),
       })
-      const d = await r.json().catch(() => ({}))
-      if (!r.ok) {
-        setError(d.message || 'Payment failed. Please try again.')
+      const order = await orderRes.json().catch(() => ({}))
+      const RazorpayCtor = (window as any).Razorpay
+      if (orderRes.ok && order.orderId && RazorpayCtor) {
+        const rzp = new RazorpayCtor({
+          key: order.keyId,
+          amount: order.amount,
+          currency: order.currency || 'INR',
+          name: 'CineSeat',
+          description: `${movieTitle} · ${seats.join(', ')}`,
+          order_id: order.orderId,
+          prefill: { email: holder.includes('@') ? holder : '' },
+          theme: { color: '#ff453a' },
+          handler: async (resp: any) => {
+            try {
+              const vRes = await fetch('/api/booking/payment/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(resp),
+              })
+              const vData = await vRes.json().catch(() => ({}))
+              if (!vRes.ok || !vData.verified) {
+                setError(vData.message || 'Payment verification failed.')
+                setBusy(false)
+                return
+              }
+              await completeBooking(`RAZORPAY (${paymentMethod})`)
+            } catch {
+              setError('Could not verify payment.')
+            } finally {
+              setBusy(false)
+            }
+          },
+          modal: {
+            ondismiss: () => setBusy(false),
+          },
+        })
+        rzp.open()
         return
       }
-      setConfirmation(d)
+      // Graceful fallback if Razorpay keys aren't configured yet
+      await completeBooking(paymentMethod)
     } catch {
       setError('Could not reach booking-service on port 8093. Please make sure it is running.')
     } finally {
