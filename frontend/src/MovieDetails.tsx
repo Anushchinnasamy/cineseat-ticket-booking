@@ -277,15 +277,30 @@ export default function MovieDetails({
       .catch(() => {})
   }, [movie.id])
 
+  const isPastShowTime = (timeStr: string) => {
+    if (selectedDateIdx > 0) return false
+    const m = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i)
+    if (!m) return false
+    let h = parseInt(m[1], 10)
+    const min = parseInt(m[2], 10)
+    const ap = m[3].toUpperCase()
+    if (ap === 'PM' && h < 12) h += 12
+    if (ap === 'AM' && h === 12) h = 0
+    const now = new Date()
+    return h * 60 + min <= now.getHours() * 60 + now.getMinutes()
+  }
+
   const filteredTheatres = useMemo(
     () =>
       theatres
         .map((t) => ({
           ...t,
-          shows: t.shows.filter((s) => formatFilter === 'All' || s.format === formatFilter),
+          shows: t.shows.filter(
+            (s) => (formatFilter === 'All' || s.format === formatFilter) && !isPastShowTime(s.time)
+          ),
         }))
         .filter((t) => t.shows.length > 0),
-    [theatres, formatFilter]
+    [theatres, formatFilter, selectedDateIdx]
   )
 
   const showToast = (msg: string) => {

@@ -239,14 +239,18 @@ export default function MyBookings({
           </div>
         ) : (
           <div className="mb-grid">
-            {visible.map((b) => (
+            {visible.map((b) => {
+              const policy = getPolicy(b)
+              const isPast = b.status === 'CONFIRMED' && policy.hours < 0
+              const badgeLabel = isPast ? 'COMPLETED' : b.status
+              return (
               <article
                 key={b.bookingCode}
-                className={'mb-ticket' + (b.status === 'CANCELLED' ? ' is-cancelled' : '')}
+                className={'mb-ticket' + (b.status === 'CANCELLED' ? ' is-cancelled' : isPast ? ' is-past' : '')}
               >
                 <div className="mb-ticketLeft">
                   <div className="mb-topRow">
-                    <span className={'mb-status ' + b.status.toLowerCase()}>{b.status}</span>
+                    <span className={'mb-status ' + (isPast ? 'completed' : b.status.toLowerCase())}>{badgeLabel}</span>
                     <span className="mb-code">{b.bookingCode}</span>
                   </div>
                   <h3>{b.movieTitle}</h3>
@@ -270,7 +274,7 @@ export default function MyBookings({
                     </button>
                     <button onClick={() => downloadTicket(b)}>Download</button>
                     <button onClick={() => shareTicket(b)}>Share</button>
-                    {b.status === 'CONFIRMED' && (
+                    {b.status === 'CONFIRMED' && !isPast && (
                       <button className="danger" onClick={() => openCancelModal(b)}>
                         Cancel
                       </button>
@@ -280,10 +284,11 @@ export default function MyBookings({
 
                 <div className="mb-ticketRight" onClick={() => setActiveTicket(b)}>
                   <QrMatrix code={b.bookingCode} size={94} />
-                  <small>Scan at entry</small>
+                  <small>{isPast ? 'Show completed' : 'Scan at entry'}</small>
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         )}
       </main>

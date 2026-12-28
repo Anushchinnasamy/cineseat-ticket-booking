@@ -51,8 +51,9 @@ public class CatalogController{
   String[] formats={"2D","Dolby Atmos","IMAX","Dolby Atmos","4DX"};
   int[] prices={190,240,380,260,420};
   int daySeed=Math.abs(date.hashCode())%7;
-  boolean isToday=date.isEmpty()||date.equals(java.time.LocalDate.now().toString());
-  java.time.LocalTime nowTime=java.time.LocalTime.now();
+  java.time.ZoneId ist=java.time.ZoneId.of("Asia/Kolkata");
+  boolean isToday=date.isEmpty()||date.equals(java.time.LocalDate.now(ist).toString());
+  java.time.LocalTime nowTime=java.time.LocalTime.now(ist);
   List<Map<String,Object>> out=new ArrayList<>();
   for(int ti=0;ti<list.size();ti++){
    Map<String,Object> t=list.get(ti);
