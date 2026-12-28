@@ -1,5 +1,9 @@
 {
   "rewrites": [
+    { "source": "/api/auth/:path*", "destination": "https://cineseat-auth-service.onrender.com/api/auth/:path*" },
+    { "source": "/api/catalog/:path*", "destination": "https://cineseat-catalog-service.onrender.com/api/catalog/:path*" },
+    { "source": "/api/booking/:path*", "destination": "https://cineseat-booking-service.onrender.com/api/booking/:path*" },
+    { "source": "/api/admin/:path*", "destination": "https://cineseat-admin-service.onrender.com/api/admin/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
