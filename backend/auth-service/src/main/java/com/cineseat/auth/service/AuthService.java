@@ -2,12 +2,13 @@ package com.cineseat.auth.service;
 import com.cineseat.auth.dto.AuthDtos.*;import com.cineseat.auth.model.*;import com.cineseat.auth.repository.*;
 import org.springframework.beans.factory.annotation.Value;import org.springframework.mail.SimpleMailMessage;import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.MediaType;import org.springframework.web.client.RestClient;
 import java.security.MessageDigest;import java.security.SecureRandom;import java.time.Instant;import java.util.*;
 @Service public class AuthService{
 private final UserRepository users;private final OtpRepository otps;private final RefreshTokenRepository refresh;
 private final PasswordEncoder encoder;private final JwtService jwt;private final JavaMailSender mail;
-private final String mailUser;private final SecureRandom random=new SecureRandom();
-public AuthService(UserRepository u,OtpRepository o,RefreshTokenRepository r,PasswordEncoder e,JwtService j,JavaMailSender m,@Value("${spring.mail.username:}")String mailUser){users=u;otps=o;refresh=r;encoder=e;jwt=j;mail=m;this.mailUser=mailUser;}
+private final String mailUser;private final String resendKey;private final String resendFrom;private final SecureRandom random=new SecureRandom();
+public AuthService(UserRepository u,OtpRepository o,RefreshTokenRepository r,PasswordEncoder e,JwtService j,JavaMailSender m,@Value("${spring.mail.username:}")String mailUser,@Value("${RESEND_API_KEY:}")String resendKey,@Value("${RESEND_FROM:CineSeat <onboarding@resend.dev>}")String resendFrom){users=u;otps=o;refresh=r;encoder=e;jwt=j;mail=m;this.mailUser=mailUser;this.resendKey=resendKey;this.resendFrom=resendFrom;}
 @Transactional public AuthResponse register(RegisterRequest req){
  String cleanName=req.name().trim();
  String cleanEmail=req.email().trim().toLowerCase();
@@ -56,12 +57,26 @@ private void sendOtp(String email,String subject){
  String code=String.format("%06d",random.nextInt(1_000_000));
  OtpCode o=new OtpCode();o.email=email.toLowerCase();o.codeHash=encoder.encode(code);o.expiresAt=Instant.now().plusSeconds(300);otps.save(o);
  System.out.println("[CineSeat] OTP for "+email+" ("+subject+"): "+code);
- if(mailUser!=null&&!mailUser.isBlank()){
+ String text="Your CineSeat code is "+code+". It expires in 5 minutes.";
+ if(resendKey!=null&&!resendKey.isBlank()){
+  new Thread(()->{
+   try{
+    RestClient.create().post()
+     .uri("https://api.resend.com/emails")
+     .header("Authorization","Bearer "+resendKey)
+     .contentType(MediaType.APPLICATION_JSON)
+     .body(Map.of("from",resendFrom,"to",List.of(email),"subject",subject,"text",text))
+     .retrieve().toBodilessEntity();
+    System.out.println("[CineSeat] Sent email via Resend to "+email);
+   }catch(Exception ex){
+    System.out.println("[CineSeat] Resend failed: "+ex.getMessage());
+   }
+  }).start();
+ } else if(mailUser!=null&&!mailUser.isBlank()){
   new Thread(()->{
    try{
     SimpleMailMessage m=new SimpleMailMessage();
-    m.setFrom(mailUser);m.setTo(email);m.setSubject(subject);
-    m.setText("Your CineSeat code is "+code+". It expires in 5 minutes.");
+    m.setFrom(mailUser);m.setTo(email);m.setSubject(subject);m.setText(text);
     mail.send(m);
    }catch(Exception ex){
     System.out.println("[CineSeat] Mail send failed (using console OTP above): "+ex.getMessage());
