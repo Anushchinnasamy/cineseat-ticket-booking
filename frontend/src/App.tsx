@@ -309,7 +309,7 @@ export default function App() {
 
         <nav className="navLinks" aria-label="Main navigation">
           <a
-            className={screen === 'welcome' || screen === 'home' ? 'active' : ''}
+            className={screen === 'welcome' ? 'active' : ''}
             onClick={() => go(user ? 'home' : 'welcome')}
           >
             Home
@@ -328,11 +328,7 @@ export default function App() {
             <span>Help</span>
           </button>
 
-          {screen === 'home' ? (
-            <button className="navCta" onClick={signOut}>
-              {user ? `Sign out · ${user.name}` : 'Sign in'}
-            </button>
-          ) : screen !== 'auth' ? (
+          {screen !== 'auth' ? (
             <button
               className="navCta"
               onClick={() => {
@@ -357,50 +353,7 @@ export default function App() {
       </header>
 
       {/* Main viewport content — always fits within 100vh on desktop */}
-      {screen === 'home' ? (
-        <main className="homeMain">
-          <div className="homeIntro">
-            <span className="eyebrow">
-              <span className="liveDot" />
-              NOW SHOWING · CHENNAI
-            </span>
-            <h1>{user ? `Welcome back, ${user.name}.` : 'Welcome to CineSeat.'}</h1>
-            <p className="homeSub">
-              Movies, theatres and live seat maps are coming in the next phase. Your account is ready for booking.
-            </p>
-          </div>
-
-          <div className="homeGrid">
-            {posters.map((p, i) => (
-              <figure
-                key={p.title}
-                className={'movieCard' + (i === active ? ' is-selected' : '')}
-                onClick={() => setActive(i)}
-              >
-                <div className="movieThumb">
-                  <img src={p.img} alt={p.title} />
-                  <span className="ratingPill">{p.rating}</span>
-                </div>
-                <figcaption>
-                  <div className="movieText">
-                    <b>{p.title}</b>
-                    <span>{p.meta}</span>
-                  </div>
-                  <button
-                    className="bookMini"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setNotice(`Booking for "${p.title}" starts in the next phase.`)
-                    }}
-                  >
-                    Book
-                  </button>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </main>
-      ) : screen === 'welcome' ? (
+      {screen === 'welcome' ? (
         <main className="welcomeMain">
           <div className="welcomeStage">
             <div className="welcomeHero" key={active}>
