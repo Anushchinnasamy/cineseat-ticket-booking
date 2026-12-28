@@ -150,10 +150,9 @@ export default function App() {
     setError('')
     try {
       if (tab === 'up') {
-        await api('/register', { name, email, mobile, password })
-        setNotice('Account created. Enter the verification code sent to your email.')
-        setTimer(30)
-        go('otp')
+        const d = await api('/register', { name, email, mobile, password })
+        setNotice('Account created! Welcome to CineSeat.')
+        finish(d)
       } else {
         const d = await api('/login', { email, password })
         finish(d)

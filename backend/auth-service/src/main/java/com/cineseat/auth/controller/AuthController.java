@@ -3,7 +3,7 @@ import jakarta.validation.Valid;import org.springframework.http.*;import org.spr
 @RestController @RequestMapping("/api/auth") @CrossOrigin(origins="http://localhost:5175")
 public class AuthController{
 private final AuthService service;public AuthController(AuthService s){service=s;}
-@PostMapping("/register") public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest r){return ResponseEntity.status(201).body(service.register(r));}
+@PostMapping("/register") public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest r){return ResponseEntity.status(201).body(service.register(r));}
 @PostMapping("/login") public AuthResponse login(@Valid @RequestBody LoginRequest r){return service.login(r);}
 @PostMapping("/otp/verify") public AuthResponse verify(@Valid @RequestBody OtpRequest r){return service.verifyOtp(r);}
 @PostMapping("/otp/resend") public Map<String,String> resend(@Valid @RequestBody EmailRequest r){return service.resend(r);}

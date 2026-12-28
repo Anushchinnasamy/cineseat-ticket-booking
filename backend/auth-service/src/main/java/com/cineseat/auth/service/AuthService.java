@@ -8,19 +8,18 @@ private final UserRepository users;private final OtpRepository otps;private fina
 private final PasswordEncoder encoder;private final JwtService jwt;private final JavaMailSender mail;
 private final String mailUser;private final SecureRandom random=new SecureRandom();
 public AuthService(UserRepository u,OtpRepository o,RefreshTokenRepository r,PasswordEncoder e,JwtService j,JavaMailSender m,@Value("${spring.mail.username:}")String mailUser){users=u;otps=o;refresh=r;encoder=e;jwt=j;mail=m;this.mailUser=mailUser;}
-@Transactional public Map<String,String> register(RegisterRequest req){
+@Transactional public AuthResponse register(RegisterRequest req){
  String cleanName=req.name().trim();
  String cleanEmail=req.email().trim().toLowerCase();
  String cleanMobile=req.mobile()==null?"":req.mobile().trim();
  if(users.existsByEmailIgnoreCase(cleanEmail)) throw new IllegalArgumentException("An account with this email already exists.");
  if(!cleanMobile.isEmpty()&&users.existsByMobile(cleanMobile)) throw new IllegalArgumentException("An account with this mobile number already exists.");
  if(users.existsByNameIgnoreCase(cleanName)) throw new IllegalArgumentException("An account with this name already exists.");
- AppUser u=new AppUser();u.name=cleanName;u.email=cleanEmail;u.mobile=cleanMobile;u.passwordHash=encoder.encode(req.password());users.save(u);
- sendOtp(u.email);return Map.of("message","Verification code sent to your email.");}
+ AppUser u=new AppUser();u.name=cleanName;u.email=cleanEmail;u.mobile=cleanMobile;u.passwordHash=encoder.encode(req.password());u.emailVerified=true;users.save(u);
+ return issue(u);}
 @Transactional public AuthResponse login(LoginRequest req){
  AppUser u=users.findByEmailIgnoreCase(req.email().trim()).orElseThrow(()->new IllegalArgumentException("No account found with this email address."));
  if(!encoder.matches(req.password(),u.passwordHash)) throw new IllegalArgumentException("Wrong password. Please try again.");
- if(!u.emailVerified){sendOtp(u.email);throw new IllegalArgumentException("Please verify your email. A new code has been sent.");}
  return issue(u);}
 @Transactional public AuthResponse verifyOtp(OtpRequest req){
  OtpCode o=otps.findTopByEmailIgnoreCaseAndUsedFalseOrderByCreatedAtDesc(req.email()).orElseThrow(()->new IllegalArgumentException("Verification code not found. Request a new code."));
@@ -56,7 +55,19 @@ private void sendOtp(String email){sendOtp(email,"Your CineSeat verification cod
 private void sendOtp(String email,String subject){
  String code=String.format("%06d",random.nextInt(1_000_000));
  OtpCode o=new OtpCode();o.email=email.toLowerCase();o.codeHash=encoder.encode(code);o.expiresAt=Instant.now().plusSeconds(300);otps.save(o);
- if(mailUser!=null&&!mailUser.isBlank()){SimpleMailMessage m=new SimpleMailMessage();m.setFrom(mailUser);m.setTo(email);m.setSubject(subject);m.setText("Your CineSeat code is "+code+". It expires in 5 minutes.");mail.send(m);}
- else System.out.println("[CineSeat] OTP for "+email+" ("+subject+"): "+code+" (configure MAIL_USERNAME/MAIL_PASSWORD to email it)");}
+ System.out.println("[CineSeat] OTP for "+email+" ("+subject+"): "+code);
+ if(mailUser!=null&&!mailUser.isBlank()){
+  new Thread(()->{
+   try{
+    SimpleMailMessage m=new SimpleMailMessage();
+    m.setFrom(mailUser);m.setTo(email);m.setSubject(subject);
+    m.setText("Your CineSeat code is "+code+". It expires in 5 minutes.");
+    mail.send(m);
+   }catch(Exception ex){
+    System.out.println("[CineSeat] Mail send failed (using console OTP above): "+ex.getMessage());
+   }
+  }).start();
+ }
+}
 private String sha(String v){try{return Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-256").digest(v.getBytes()));}catch(Exception e){throw new IllegalStateException(e);}}
 }
